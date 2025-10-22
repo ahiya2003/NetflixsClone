@@ -1,0 +1,82 @@
+.player{
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.player img{
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 50px;
+  cursor: pointer;
+}
+.player iframe{
+  border-radius: 10px;
+}
+.player-info{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+}
+
+/* full-screen player layout */
+.player {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* the video itself */
+.player-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* keep full controls visible; use cover for immersive */
+  background: black;
+}
+
+/* back button (transparent top-left) */
+.player-back {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.35);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 200ms ease;
+  z-index: 1100;
+}
+.player-back img {
+  width: 28px;
+  height: 28px;
+  filter: invert(1);
+}
+.player-back.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.player-back.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* now playing label */
+.player-now {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 1100;
+  background: rgba(0,0,0,0.4);
+  padding: 8px 12px;
+  border-radius: 6px;
+}
